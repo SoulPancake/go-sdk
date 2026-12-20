@@ -1,0 +1,3 @@
+#!/bin/sh
+# Starts the conformance adapter, built against the SDK in the parent directory.
+exec go run .

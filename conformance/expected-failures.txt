@@ -1,0 +1,59 @@
+# Scenarios this SDK is expected to fail until preemptive token refresh lands.
+# One id per line; the comment above each group is the reason.
+
+# No token_refresh_ratio setting on credentials.Config, so the adapter cannot create the client.
+ratio-below-range-rejected
+ratio-above-range-rejected
+ratio-not-a-number-rejected
+ratio-0.5-accepted
+ratio-0.9-accepted
+refresh-point-ratio-0.5
+refresh-point-ratio-0.85-capped-at-0.9
+refresh-point-ratio-0.9-no-jitter
+refresh-retry-at-half-remaining-time
+no-refresh-retry-inside-cutoff
+due-refresh-retry-skipped-when-call-arrives-inside-cutoff
+first-refresh-inside-cutoff-still-starts
+cutoff-above-15s-for-longer-tokens
+cutoff-below-60s-for-shorter-tokens
+
+# No background refresh: the token is replaced only near expiry, inside the call.
+refresh-point-default-ratio
+refresh-due-call-uses-current-token-without-waiting
+calls-after-refresh-use-new-token
+concurrent-calls-at-refresh-point-make-one-request
+failed-background-refresh-fails-no-call
+background-token-request-is-retried
+same-token-returned-at-refresh-is-stored
+calls-after-expiry-join-running-refresh
+calls-after-expiry-get-running-refresh-error
+short-token-gets-no-refresh-retry
+streamed-call-refresh-due-does-not-wait
+raw-request-refresh-due-does-not-wait
+
+# Expiry is not lifetime minus min(30s, lifetime/2).
+buffer-30s-token-not-used-after-expiry
+fractional-expiry-token-used-until-expiry
+fractional-age-guard-keeps-token
+
+# No 401 resend: a 401 goes straight to the caller and the token stays cached.
+401-past-age-guard-resends-invalid-claims
+401-past-age-guard-resends-forbidden-code
+401-past-age-guard-resends-empty-body
+401-past-age-guard-resends-www-authenticate
+401-resent-with-max-retry-0
+401-resend-keeps-request-retries
+second-401-goes-to-caller
+new-token-kept-after-second-401
+parallel-401s-share-one-exchange
+fractional-age-guard-discards-token
+age-guard-is-at-most-5-minutes
+streamed-401-past-age-guard-resends
+raw-request-401-resent-with-max-retry-0
+raw-streamed-401-past-age-guard-resends
+
+# A failed exchange is not shared: each waiting call makes its own token request.
+concurrent-calls-without-token-share-failure
+
+# No timeout on a token request attempt.
+token-attempt-timeout-ends-exchange
