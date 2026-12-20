@@ -57,3 +57,6 @@ concurrent-calls-without-token-share-failure
 
 # No timeout on a token request attempt.
 token-attempt-timeout-ends-exchange
+
+# A caller that times out keeps waiting for the token exchange instead of stopping its own wait.
+cancelled-waiting-call-does-not-stop-exchange
